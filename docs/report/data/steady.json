@@ -1,0 +1,397 @@
+{
+  "workers": 32,
+  "duration": 60,
+  "duplicate_rate": 0.1,
+  "kill_node": null,
+  "kill_at": null,
+  "restart_at": null,
+  "requests": 6243,
+  "status_codes": {
+    "201": 5676,
+    "200": 567
+  },
+  "latency_ms": {
+    "p50": 131.2744000024395,
+    "p95": 1291.626800000813,
+    "p99": 2098.196499999176,
+    "mean": 309.7971865449382
+  },
+  "replays_sent": 567,
+  "replays_ok": 567,
+  "served_by_node": {
+    "1": 2121,
+    "2": 1979,
+    "3": 2143
+  },
+  "leaseholders": {
+    "1": 2,
+    "2": 7,
+    "3": 7
+  },
+  "server_retries": {
+    "retries": 2,
+    "by_error": {
+      "SerializationFailure": 2
+    }
+  },
+  "total_balance_before": "1000000.0",
+  "total_balance_after": "1000000.0",
+  "unbalanced_transfers": 0,
+  "money_conserved": true,
+  "timeline": [
+    {
+      "t": 2,
+      "ok": 95,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 3,
+      "ok": 111,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 4,
+      "ok": 127,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 5,
+      "ok": 141,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 6,
+      "ok": 137,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 7,
+      "ok": 143,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 8,
+      "ok": 125,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 9,
+      "ok": 138,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 10,
+      "ok": 123,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 11,
+      "ok": 105,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 12,
+      "ok": 118,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 13,
+      "ok": 115,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 14,
+      "ok": 88,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 15,
+      "ok": 113,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 16,
+      "ok": 120,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 17,
+      "ok": 110,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 18,
+      "ok": 105,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 19,
+      "ok": 119,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 20,
+      "ok": 107,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 21,
+      "ok": 95,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 22,
+      "ok": 102,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 23,
+      "ok": 105,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 24,
+      "ok": 106,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 25,
+      "ok": 113,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 26,
+      "ok": 94,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 27,
+      "ok": 89,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 28,
+      "ok": 93,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 29,
+      "ok": 95,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 30,
+      "ok": 119,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 31,
+      "ok": 127,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 32,
+      "ok": 99,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 33,
+      "ok": 110,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 34,
+      "ok": 99,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 35,
+      "ok": 96,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 36,
+      "ok": 106,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 37,
+      "ok": 68,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 38,
+      "ok": 125,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 39,
+      "ok": 115,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 40,
+      "ok": 94,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 41,
+      "ok": 141,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 42,
+      "ok": 101,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 43,
+      "ok": 89,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 44,
+      "ok": 115,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 45,
+      "ok": 123,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 46,
+      "ok": 136,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 47,
+      "ok": 140,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 48,
+      "ok": 136,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 49,
+      "ok": 89,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 50,
+      "ok": 68,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 51,
+      "ok": 103,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 52,
+      "ok": 82,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 53,
+      "ok": 103,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 54,
+      "ok": 70,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 55,
+      "ok": 85,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 56,
+      "ok": 52,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 57,
+      "ok": 47,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 58,
+      "ok": 104,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 59,
+      "ok": 113,
+      "rejected": 0,
+      "failed": 0
+    },
+    {
+      "t": 60,
+      "ok": 56,
+      "rejected": 0,
+      "failed": 0
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 psycopg[binary,pool]
 requests
+fastapi
+uvicorn[standard]
+pytest
+httpx

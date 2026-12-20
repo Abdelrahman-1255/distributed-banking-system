@@ -22,3 +22,7 @@ node3/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Keep submission materials local
+/docs/report/
+*.pdf

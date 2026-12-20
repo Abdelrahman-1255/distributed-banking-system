@@ -38,7 +38,7 @@ Distributed Database Systems final project, from the course's starter template.
 | `scripts/init_db.py` | Creates the database and loads schema + seed |
 | `tests/test_bank.py` | Integration tests against the live cluster |
 | `loadtest/loadtest.py` | Concurrent load test with optional node kill |
-| `docs/report/` | PDF report, its figures, the load-test data, and the scripts that build them |
+| [docs/benchmarks](docs/benchmarks) | Recorded steady-load and node-failure measurements |
 
 ## Running it
 
@@ -47,10 +47,10 @@ Requires Docker and Python 3.10+.
 ```bash
 docker compose up -d                       # 3 CockroachDB nodes + HAProxy
 python -m venv .venv
-.venv/Scripts/activate                     # Linux/macOS: source .venv/bin/activate
+source .venv/bin/activate                  # PowerShell: .\.venv\Scripts\Activate.ps1
 pip install -r app/requirements.txt
 python scripts/init_db.py                  # --reset to start from scratch
-cd app && uvicorn api:app --port 8000 --workers 4
+python -m uvicorn api:app --app-dir app --port 8000 --workers 4
 ```
 
 - API docs (Swagger): http://localhost:8000/docs
@@ -66,18 +66,35 @@ Tests (with the cluster running): `pytest -v tests`
 | GET | `/health` | Returns the node that served the request |
 | POST | `/customers` | `{full_name, email}`; idempotent on email |
 | POST | `/accounts` | `{id?, customer_id, initial_balance, currency}`; idempotent on id |
-| GET | `/accounts?limit=` | List accounts |
+| GET | `/accounts?limit=100` | List accounts |
 | GET | `/accounts/{id}` | Balance |
 | GET | `/accounts/{id}/ledger` | Debit/credit history |
 | POST | `/transfers` | `{id, from_account_id, to_account_id, amount}`: **201** applied, **200** already applied (replay), **404** unknown account, **409** id reused for a different transfer, **422** insufficient funds or invalid input |
 | GET | `/transfers/{id}` | Look up a transfer |
 | GET | `/stats` | Total balance, counts, unbalanced ledger entries, retry counters |
 
-Example:
+### Try a transfer and replay it
 
-```bash
-curl -X POST localhost:8000/transfers -H "Content-Type: application/json" \
-  -d '{"id":"6f1c3a52-8d0e-4b7a-9a51-2f4e1c0b9d11","from_account_id":"<A>","to_account_id":"<B>","amount":"150.00"}'
+Run this Python example against a fresh local seed. It moves 150 EGP between two
+accounts and repeats the request. The second response should show
+`replayed: true` and the balances should change only once.
+
+```python
+import uuid
+import requests
+
+api = "http://localhost:8000"
+sender, receiver = requests.get(f"{api}/accounts?limit=2", timeout=10).json()["accounts"]
+payment = {
+    "id": str(uuid.uuid4()),
+    "from_account_id": sender["id"],
+    "to_account_id": receiver["id"],
+    "amount": "150.00",
+}
+for _ in range(2):
+    response = requests.post(f"{api}/transfers", json=payment, timeout=30)
+    response.raise_for_status()
+    print(response.status_code, response.json())
 ```
 
 ## How failed transactions are handled
@@ -86,7 +103,7 @@ curl -X POST localhost:8000/transfers -H "Content-Type: application/json" \
 CockroachDB runs every transaction at SERIALIZABLE isolation. When two
 transactions conflict it aborts one with SQLSTATE `40001` and expects the client
 to retry. `db.run_transaction()` reruns the whole transaction with exponential
-backoff and full jitter, up to 10 attempts.
+backoff and full jitter, up to 10 retries after the first attempt.
 
 To keep retries rare under contention, `bank.transfer()` first locks both account rows
 with `SELECT … FOR UPDATE` in a fixed order (by id). Without this, transfers A→B
@@ -128,7 +145,7 @@ moved twice. The load test resends 10% of transfers with the same id to prove it
 python loadtest/loadtest.py --workers 32 --duration 60
 
 # take a node down mid-run and bring it back
-python loadtest/loadtest.py --duration 60 --kill-node roach2 --kill-at 15 --restart-at 40
+python loadtest/loadtest.py --duration 90 --kill-node roach2 --kill-at 20 --restart-at 55
 ```
 
 The script prints a per-second timeline, latency percentiles, which node served each request,
@@ -136,13 +153,13 @@ how many range leaseholders each node holds, and whether the total balance staye
 
 ### Results (3 nodes, 32 clients, laptop with Docker Desktop)
 
-Raw numbers are in `docs/report/data/*.json` (written by `loadtest.py --out`).
+Raw numbers are in [steady.json](docs/benchmarks/steady.json) and [node_kill.json](docs/benchmarks/node_kill.json).
 
 **Steady load, 60s**
 
 | Metric | Value |
 |---|---|
-| Throughput | ~104 successful transfers/s, 0 failed |
+| Throughput | ~104 successful HTTP requests/s, including 94.6 new transfers/s, 0 failed |
 | Latency p50 / p95 / p99 | 131 / 1292 / 2098 ms |
 | Requests served per node | n1: 2121, n2: 1979, n3: 2143 |
 | Leaseholders per node | n1: 2, n2: 7, n3: 7 |
@@ -161,16 +178,6 @@ Raw numbers are in `docs/report/data/*.json` (written by `loadtest.py --out`).
 The short stall after a node dies is expected: CockroachDB has to wait for the
 dead node's range leases to expire before another replica can take over.
 Requests during that window are held, not failed.
-
-## Report
-
-```bash
-pip install reportlab matplotlib
-python docs/report/figures.py        # charts and diagrams from docs/report/data/*.json
-python docs/report/build_report.py   # docs/report/Distributed_Bank_Report.pdf
-```
-
-Set the team names and repository URL at the top of `build_report.py` first.
 
 ## Reset
 

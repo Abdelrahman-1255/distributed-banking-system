@@ -13,7 +13,7 @@ Retrying is only safe because every write is idempotent: a transfer's
 primary key is a UUID chosen by the client, and the INSERT uses
 ON CONFLICT DO NOTHING. If a commit succeeded but the connection died before
 we heard back, the retry finds the existing transfer instead of moving the
-money a second time (see transfers.py).
+money a second time (see bank.py).
 """
 import logging
 import os
